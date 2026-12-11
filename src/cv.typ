@@ -71,6 +71,14 @@
     quote
   } else if type(quote) == array {
     quote.map(segment => {
+      // A `{ break = "<length>" }` segment starts a new line with that much
+      // extra vertical space above it, e.g. to set a follow-up sentence apart
+      // from the main tagline. It is a paragraph break, so `v` compensates for
+      // paragraph spacing exceeding line spacing.
+      if "break" in segment {
+        let extra = eval(segment.at("break"))
+        return [#parbreak()#context v(extra - par.spacing + par.leading)]
+      }
       let text-value = segment.at("text", default: "")
       let fill = _resolve-header-quote-fill(
         segment.at("color", default: none),
