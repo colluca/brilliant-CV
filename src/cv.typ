@@ -766,7 +766,9 @@
 
     // A plain (non-accent) bullet, styled like the rest of the title row.
     let bullet = (styles.a1)("•")
-    let sep = h(6pt) + bullet + h(6pt)
+    // Space on either side of a bullet (and between the logo and what follows it).
+    let bullet-gap = 4pt
+    let sep = h(bullet-gap) + bullet + h(bullet-gap)
 
     let chips = ()
     if has-society { chips.push((styles.a1)(society)) }
@@ -776,20 +778,22 @@
 
     // Only insert a leading bullet when the logo has nothing else (i.e. no
     // society) right next to it.
-    let text-area = if has-logo and not has-society { bullet + h(6pt) + body } else { body }
+    let text-area = if has-logo and not has-society { bullet + h(bullet-gap) + body } else { body }
 
     table(
       columns: (1fr, date-width),
       inset: 0pt,
       stroke: 0pt,
-      gutter: 6pt,
+      // Narrower than the other layouts' 6pt: the title row already packs
+      // logo, society, title, and grade, so it needs the extra room.
+      gutter: 2pt,
       align: (x, y) => if x == 1 { right + horizon } else { horizon },
       table(
         columns: (if has-logo { logo-width } else { 0% }, 1fr),
         inset: 0pt,
         stroke: 0pt,
         align: horizon,
-        column-gutter: if has-logo { 6pt } else { 0pt },
+        column-gutter: if has-logo { bullet-gap } else { 0pt },
         if logo == "" [] else {
           // Every logo gets the same (logo-width x logo-height) box, so the
           // title column always starts at the same x position regardless of
